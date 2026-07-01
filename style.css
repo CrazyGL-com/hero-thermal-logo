@@ -1,0 +1,54 @@
+/* Thermal Logo. Scoped so gallery pages can render many heroes safely. */
+
+crazygl-hero[data-crazygl="thermal-logo"] {
+	background: #04030a;
+}
+
+crazygl-hero[data-crazygl="thermal-logo"] .crazygl-thermal-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	touch-action: none;
+}
+
+crazygl-hero[data-crazygl="thermal-logo"] crazygl-content {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	pointer-events: none;
+}
+
+crazygl-hero[data-crazygl="thermal-logo"] .crazygl-thermal-copy {
+	max-width: min(780px, 86vw);
+	padding: 0 clamp(1.5rem, 6vw, 5rem) clamp(2rem, 7vh, 4.5rem);
+	text-align: center;
+	color: #fff3e6;
+	text-shadow: 0 2px 28px rgba(0, 0, 0, 0.85);
+}
+
+crazygl-hero[data-crazygl="thermal-logo"] .crazygl-thermal-copy crazygl-heading,
+crazygl-hero[data-crazygl="thermal-logo"] .crazygl-thermal-copy h1 {
+	display: block;
+	margin: 0 0 0.7rem;
+	font-family: var(--crazygl-heading-font, "Inter", system-ui, -apple-system, "Segoe UI", sans-serif);
+	font-size: clamp(2.2rem, 5vw, 4.7rem);
+	font-weight: 750;
+	line-height: 0.98;
+	letter-spacing: -0.03em;
+}
+
+crazygl-hero[data-crazygl="thermal-logo"] .crazygl-thermal-copy crazygl-subheading,
+crazygl-hero[data-crazygl="thermal-logo"] .crazygl-thermal-copy p {
+	display: block;
+	max-width: 38rem;
+	margin: 0 auto;
+	color: rgba(255, 233, 214, 0.78);
+	font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: clamp(1rem, 1.4vw, 1.2rem);
+	line-height: 1.5;
+}

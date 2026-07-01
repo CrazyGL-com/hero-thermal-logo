@@ -1,0 +1,336 @@
+{
+  "name": "Thermal Logo",
+  "slug": "thermal-logo",
+  "version": 1,
+  "description": "Your logo rendered as a live thermal-camera image \u2014 a flowing heat field clipped to the silhouette and mapped through a cold-to-white-hot gradient, with the cursor leaving a glowing heat trail that slowly cools.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "logo",
+    "brand",
+    "thermal",
+    "heatmap",
+    "shader",
+    "webgl",
+    "interactive",
+    "premium",
+    "apple"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "dateCreated": 1782518400000,
+  "poster": "/images/heroes/thermal-logo.png",
+  "install": {
+    "package": "@crazygl/hero-thermal-logo"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": false,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": true,
+    "supportsVideo": false,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content type",
+            "type": "select",
+            "default": "none",
+            "options": [
+              {
+                "label": "None (logo only)",
+                "value": "none"
+              },
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Running hot.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A live thermal read-out of your brand. Move the cursor across it to leave a glowing heat trail.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Running hot.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Logo",
+        "fields": [
+          {
+            "id": "logo",
+            "label": "Logo (SVG or PNG)",
+            "type": "media",
+            "default": "https://crazygl.com/samples/apple-logo.png",
+            "description": "Transparent SVG or PNG. The thermal effect is clipped to the silhouette pulled from this image via the Sample-by control below."
+          },
+          {
+            "id": "sampleMode",
+            "label": "Sample by",
+            "type": "select",
+            "default": "alpha",
+            "description": "Which channel of the image becomes the silhouette mask. Alpha suits transparent SVG/PNG logos; Luminosity picks bright pixels; Inverse luminosity picks dark pixels (for dark art on a light background).",
+            "options": [
+              {
+                "label": "Alpha (transparency)",
+                "value": "alpha"
+              },
+              {
+                "label": "Luminosity (bright pixels)",
+                "value": "luminosity"
+              },
+              {
+                "label": "Inverse luminosity (dark)",
+                "value": "inverseLuma"
+              }
+            ]
+          },
+          {
+            "id": "maskThreshold",
+            "label": "Mask threshold",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0.05,
+            "max": 0.95,
+            "step": 0.01,
+            "description": "Cutoff that decides which pixels count as part of the shape. Lower captures fainter pixels; higher tightens the silhouette."
+          },
+          {
+            "id": "logoScale",
+            "label": "Logo size",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0.25,
+            "max": 1.4,
+            "step": 0.01,
+            "description": "Fraction of the short side the logo fills."
+          }
+        ]
+      },
+      {
+        "label": "Heatwaves",
+        "fields": [
+          {
+            "id": "speed",
+            "label": "Flow speed",
+            "type": "slider",
+            "default": 0.45,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "How fast the waves of heat flow through the shape. 0 freezes the field."
+          },
+          {
+            "id": "angle",
+            "label": "Wave angle",
+            "type": "slider",
+            "default": 0,
+            "min": 0,
+            "max": 360,
+            "step": 1,
+            "unit": "\u00b0",
+            "description": "Direction the heatwaves travel across the mark."
+          },
+          {
+            "id": "innerGlow",
+            "label": "Inner glow",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Size and intensity of the heated area inside the shape \u2014 how hot the body of the mark burns."
+          },
+          {
+            "id": "outerGlow",
+            "label": "Outer glow",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Size of the glowing halo that radiates outside the shape into the background."
+          },
+          {
+            "id": "contour",
+            "label": "Edge heat",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Extra heat concentrated along the silhouette's contour."
+          },
+          {
+            "id": "noise",
+            "label": "Grain",
+            "type": "slider",
+            "default": 0.12,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Film-grain texture applied across the whole graphic."
+          }
+        ]
+      },
+      {
+        "label": "Heat (pointer)",
+        "fields": [
+          {
+            "id": "pointerHeat",
+            "label": "Pointer heat",
+            "type": "slider",
+            "default": 0.85,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "How much heat the cursor adds. 0 disables interaction."
+          },
+          {
+            "id": "pointerRadius",
+            "label": "Pointer radius",
+            "type": "slider",
+            "default": 0.12,
+            "min": 0.03,
+            "max": 0.6,
+            "step": 0.01,
+            "description": "Size of the hot spot under the cursor."
+          },
+          {
+            "id": "coolSeconds",
+            "label": "Cool-down",
+            "type": "slider",
+            "default": 1.6,
+            "min": 0.2,
+            "max": 4,
+            "step": 0.05,
+            "unit": "s",
+            "description": "How long the heat trail takes to fade after the cursor passes."
+          }
+        ]
+      },
+      {
+        "label": "Palette",
+        "fields": [
+          {
+            "id": "colorCold",
+            "label": "Cold",
+            "type": "color",
+            "default": "#03040e"
+          },
+          {
+            "id": "colorCool",
+            "label": "Cool",
+            "type": "color",
+            "default": "#0c38c5"
+          },
+          {
+            "id": "colorMid",
+            "label": "Mid",
+            "type": "color",
+            "default": "#2d8dfe"
+          },
+          {
+            "id": "colorWarm",
+            "label": "Warm",
+            "type": "color",
+            "default": "#fe7b14"
+          },
+          {
+            "id": "colorHot",
+            "label": "Hot",
+            "type": "color",
+            "default": "#ffce3a"
+          },
+          {
+            "id": "colorPeak",
+            "label": "White-hot",
+            "type": "color",
+            "default": "#fef7dc"
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "backgroundColor",
+            "label": "Background",
+            "type": "color",
+            "default": "#000000",
+            "showWhen": {
+              "transparentBackground": false
+            }
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
